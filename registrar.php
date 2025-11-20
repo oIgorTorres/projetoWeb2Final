@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </style>
 
 <div>
-    <h1>Registrar Usuário</h1>
+    <h1>Registrar administrador</h1>
 
     <form method="POST">
 
@@ -124,8 +124,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label for="feminino"> <input type="radio" id="feminino" name="sexo" value="F" required> Feminino </label>
 
         <input type="submit" value="Registrar">
-
-        <p>Já uma conta? <a href="./login.php">Faça login aqui</a></p>
     </form>
     </div>
 </body>

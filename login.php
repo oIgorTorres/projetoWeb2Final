@@ -131,9 +131,12 @@ body{
             </form>
 
             <div class="mensagem">
-                <?php if (isset($mensagem_erro)) echo '<p>' . $mensagem_erro . '</p>'; ?>
+                <?php  if (isset($mensagem_erro)) echo '<p>' . $mensagem_erro . '</p>'; ?>
             </div>
+    <!--    -->
         </div>
+        
+
 
 
 </body>

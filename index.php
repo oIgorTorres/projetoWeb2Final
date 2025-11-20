@@ -115,7 +115,6 @@ body {
         }
 
 
-
 </style>
 
 </head>
@@ -134,7 +133,7 @@ body {
     <div class="noticias-container">
 
         <h1 id="ti">Últimas Notícias</h1>
-        <h3 id="cont">Veja o que há de novo em nossa plataforma e no mundo da Saúde e Bem-Estar.</h3>
+        <h3 id="cont"><?php echo saudacao()?>! Veja o que há de novo em nossa plataforma e no mundo da Saúde e Bem-Estar.</h3>
 
         <?php
         $sql = "SELECT n.titulo, n.imagem, n.conteudo, n.data_publicacao,
@@ -153,8 +152,8 @@ body {
                 $data = new DateTime($noticia['data_publicacao']);
                 $data_formatada = $data->format('d/m/Y H:i');
 
-                $conteudo_curto = mb_substr($noticia['conteudo'], 0, 300);
-                if (mb_strlen($noticia['conteudo']) > 300) {
+                $conteudo_curto = mb_substr($noticia['conteudo'], 0, 350);
+                if (mb_strlen($noticia['conteudo']) > 350) {
                     $conteudo_curto .= "...";
                 }
 

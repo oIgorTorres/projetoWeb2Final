@@ -27,5 +27,13 @@ class Usuario {
     public function criar($nome, $sexo, $email, $senha) {
         return $this->registrar($nome, $sexo, $email, $senha);
     }
+
+    public function lerPorId($id) {
+        $query = "SELECT * FROM " . $this->table_name . " WHERE id = ?";
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute([$id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
 }
     ?>

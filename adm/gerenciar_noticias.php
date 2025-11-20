@@ -14,17 +14,20 @@ if (!isset($_SESSION['usuario_id'])) {
 
 $usuario = new Usuario($db);
 
+$dados_usuario = $usuario->lerPorId($_SESSION['usuario_id']);
+$nome_usuario = $dados_usuario['nome'];
+
 // Busca todas as notícias
 $sql = "SELECT id, titulo, imagem, data_publicacao FROM noticias ORDER BY data_publicacao DESC";
 $stmt = $db->query($sql);
 $noticias = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Painel do administrador</title>
 </head>
 
 <style>
@@ -70,9 +73,15 @@ body{
 
     #cad{
         display: flex;
-        margin-bottom: -30px;
+        margin-bottom: 20px;
 
     }
+
+    #cad2{
+        display: flex;
+        margin-bottom: 20px;
+    }
+
 
 
 </style>
@@ -81,10 +90,11 @@ body{
 <body>
     
 <div>
-<h2>Gerenciar Notícias</h2>
+
+<h2>Bem-Vindo, <?php echo $nome_usuario?>. Ao gerenciamento de notícias </h2>
 
 <a id="cad" href="cadastrar_noticia.php">Cadastrar nova notícia</a>
-<br><br>
+<a id="cad2" href="../registrar.php">Cadastrar um novo administrador</a>
 
 <table border="1" cellpadding="10">
     <tr>
